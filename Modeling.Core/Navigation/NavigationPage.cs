@@ -18,6 +18,7 @@ namespace Modeling.Core.Navigation
         FourthLabPage = 1ul << 8,
         FifthLabPage = 1ul << 9,
         SixthLabPage = 1ul << 10,
+        SeventhLabPage = 1ul << 11,
         FirstLabPage = ResizingPage | AffineTransformPage | EuclideanTransformPage | ProjectiveTransformPage,
     }
 }

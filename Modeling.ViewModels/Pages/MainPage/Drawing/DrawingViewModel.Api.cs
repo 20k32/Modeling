@@ -205,7 +205,9 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
                         || NavigationPage.FifthLabPage.HasFlag(navigationParameter.ToPage)
                         && !NavigationPage.FifthLabPage.HasFlag(navigationParameter.FromPage)
                         || NavigationPage.SixthLabPage.HasFlag(navigationParameter.ToPage)
-                        && !NavigationPage.SixthLabPage.HasFlag(navigationParameter.FromPage))
+                        && !NavigationPage.SixthLabPage.HasFlag(navigationParameter.FromPage)
+                        || NavigationPage.SeventhLabPage.HasFlag(navigationParameter.ToPage)
+                        && !NavigationPage.SeventhLabPage.HasFlag(navigationParameter.FromPage))
                     {
                         await ResetFigureCoreAsync(resetDrawingAction: false);
                     }
@@ -408,7 +410,8 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
                     backgroundColor: backgroundColor,
                     thickness: thickness);
 
-            if (_drawingSettingsProvider.Settings.DrawGrid)
+            // the fractal is drawn on a clean canvas
+            if (_drawingSettingsProvider.Settings.DrawGrid && !_isFractalInitialized)
             {
                 currentDrawingMessage = currentDrawingMessage.With(
                     points: _grid,
@@ -477,6 +480,11 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
                 currentDrawingMessage = GetDrawingSurfaceMessage(currentDrawingMessage);
             }
 
+            if (_isFractalInitialized)
+            {
+                currentDrawingMessage = GetDrawingFractalMessage(currentDrawingMessage);
+            }
+
             if (_canRedrawUserPoint)
             {
                 var circleColor = _drawingSettingsProvider.Settings.VerticalAxisColor;
@@ -533,6 +541,10 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
             else if (NavigationPage.SixthLabPage.HasFlag(page))
             {
                 InitializeSurface(canvasSize, pixelsPerCentimeter);
+            }
+            else if (NavigationPage.SeventhLabPage.HasFlag(page))
+            {
+                InitializeFractal(canvasSize);
             }
         }
 
@@ -734,6 +746,8 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
             ClearPolyhedron();
 
             ClearSurface();
+
+            ClearFractal();
         }
 
         void InitializeDrawingElements(SizeSingle canvasSize, float pixelsPerCentimeter)

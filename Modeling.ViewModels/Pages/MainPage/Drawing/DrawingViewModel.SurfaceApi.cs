@@ -52,7 +52,8 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
 
         CancellationTokenSource _surfaceAnimationCancellationSource;
 
-        bool IsSpatialSceneInitialized => _isPolyhedronInitialized || _isSurfaceInitialized;
+        // the flat axes of the labs 1–4 are not drawn under the spatial scenes (labs 5, 6) and under the fractal (lab 7)
+        bool IsSpatialSceneInitialized => _isPolyhedronInitialized || _isSurfaceInitialized || _isFractalInitialized;
 
         void InitializeSurface(SizeSingle canvasSize, float pixelsPerCentimeter)
         {

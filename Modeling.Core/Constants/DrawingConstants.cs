@@ -82,6 +82,8 @@ namespace Modeling.Core.Constants
 
         public static readonly Color VANISHING_POINT_COLOR = Colors.DarkViolet;
         public static readonly Color SURFACE_CONTOUR_COLOR = Colors.Magenta;
+        public static readonly Color FRACTAL_COLOR = Colors.DarkGreen;
+        public static readonly Color FRACTAL_PREVIOUS_ITERATION_COLOR = Colors.LightGray;
 
         public const float X_Y_AXIS_THICKNESS = 3;
         public const float X_Y_AXIS_TICKS_LENGTH_PIXELS = 15;

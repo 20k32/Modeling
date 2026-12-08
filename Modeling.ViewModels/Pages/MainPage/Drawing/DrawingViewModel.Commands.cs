@@ -243,6 +243,12 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
         }
 
         [RelayCommand]
+        async Task DrawFractalAsync()
+        {
+            await RefreshFractalAsync();
+        }
+
+        [RelayCommand]
         async Task StartSurfaceAnimationAsync()
         {
             await StartSurfaceAnimationCoreAsync();

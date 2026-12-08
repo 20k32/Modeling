@@ -40,6 +40,8 @@ namespace Modeling.ViewModels
 
             var lab6NavigationItem = new NavigationItem("Lab 6", NavigationPage.SixthLabPage);
 
+            var lab7NavigationItem = new NavigationItem("Lab 7", NavigationPage.SeventhLabPage);
+
             _navigationItems = [
                     lab1NavigationItem,
                     lab2NavigationItem,
@@ -47,6 +49,7 @@ namespace Modeling.ViewModels
                     lab4NavigationItem,
                     lab5NavigationItem,
                     lab6NavigationItem,
+                    lab7NavigationItem,
                     new NavigationItem("Settings", NavigationPage.SettingsPage)];
         }
 

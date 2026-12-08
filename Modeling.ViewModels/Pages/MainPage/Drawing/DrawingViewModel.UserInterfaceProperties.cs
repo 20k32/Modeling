@@ -1822,5 +1822,131 @@ namespace Modeling.ViewModels.Pages.MainPage.Drawing
             _surfaceAnimationDepthMaximum = newValue;
             OnPropertyChanged(nameof(SurfaceAnimationDepthMaximum));
         }
+
+        // Lab 7: fractal (L-system)
+
+        [ObservableProperty]
+        int _fractalPresetIndex;
+
+        [ObservableProperty]
+        string _fractalAxiom;
+
+        [ObservableProperty]
+        string _fractalRules;
+
+        [ObservableProperty]
+        float _fractalAngle;
+
+        [ObservableProperty]
+        float _fractalStartAngle;
+
+        [ObservableProperty]
+        float _fractalIterations;
+
+        [ObservableProperty]
+        bool _fractalPreviousIterationVisible = true;
+
+        [ObservableProperty]
+        string _fractalInfoText;
+
+        [ObservableProperty]
+        string _fractalWordText;
+
+        [ObservableProperty]
+        string _fractalErrorText;
+
+        public float MinimumFractalIterations => FractalRelatedConstants.MINIMUM_ITERATIONS;
+        public float MaximumFractalIterations => FractalRelatedConstants.MAXIMUM_ITERATIONS;
+        public float MinimumFractalAngle => FractalRelatedConstants.MINIMUM_ANGLE_DEGREES;
+        public float MaximumFractalAngle => FractalRelatedConstants.MAXIMUM_ANGLE_DEGREES;
+
+        async partial void OnFractalPresetIndexChanged(int value)
+        {
+            if (value < 0)
+            {
+                return;
+            }
+
+            ApplyFractalPreset(value);
+
+            await RefreshFractalAsync();
+        }
+
+        void SetFractalPresetIndexSilent(int newValue)
+        {
+            _fractalPresetIndex = newValue;
+            OnPropertyChanged(nameof(FractalPresetIndex));
+        }
+
+        void SetFractalAxiomSilent(string newValue)
+        {
+            _fractalAxiom = newValue;
+            OnPropertyChanged(nameof(FractalAxiom));
+        }
+
+        void SetFractalRulesSilent(string newValue)
+        {
+            _fractalRules = newValue;
+            OnPropertyChanged(nameof(FractalRules));
+        }
+
+        async partial void OnFractalPreviousIterationVisibleChanged(bool _)
+        {
+            await RefreshFractalAsync();
+        }
+
+        async partial void OnFractalIterationsChanged(float value)
+        {
+            var validValue = float.IsFinite(value) ? MathF.Round(value).Clamp(FractalRelatedConstants.MINIMUM_ITERATIONS, FractalRelatedConstants.MAXIMUM_ITERATIONS) : 0;
+
+            if (validValue != value)
+            {
+                SetFractalIterationsSilent(validValue);
+            }
+
+            await RefreshFractalWithDelayAsync();
+        }
+
+        void SetFractalIterationsSilent(float newValue)
+        {
+            _fractalIterations = newValue;
+            OnPropertyChanged(nameof(FractalIterations));
+        }
+
+        async partial void OnFractalAngleChanged(float value)
+        {
+            var validValue = float.IsFinite(value) ? value.Clamp(FractalRelatedConstants.MINIMUM_ANGLE_DEGREES, FractalRelatedConstants.MAXIMUM_ANGLE_DEGREES) : 0;
+
+            if (validValue != value)
+            {
+                SetFractalAngleSilent(validValue);
+            }
+
+            await RefreshFractalWithDelayAsync();
+        }
+
+        void SetFractalAngleSilent(float newValue)
+        {
+            _fractalAngle = newValue;
+            OnPropertyChanged(nameof(FractalAngle));
+        }
+
+        async partial void OnFractalStartAngleChanged(float value)
+        {
+            var validValue = float.IsFinite(value) ? value.Clamp(FractalRelatedConstants.MINIMUM_ANGLE_DEGREES, FractalRelatedConstants.MAXIMUM_ANGLE_DEGREES) : 0;
+
+            if (validValue != value)
+            {
+                SetFractalStartAngleSilent(validValue);
+            }
+
+            await RefreshFractalWithDelayAsync();
+        }
+
+        void SetFractalStartAngleSilent(float newValue)
+        {
+            _fractalStartAngle = newValue;
+            OnPropertyChanged(nameof(FractalStartAngle));
+        }
     }
 }
